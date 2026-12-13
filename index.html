@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Döbler · Viticulture & Enology · Data & ML</title>
+<meta name="description" content="Jonathan Döbler – M.Sc. Viticulture & Enology at UC Davis. Trained winemaker working with data and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#FAF7F2; --card:#FFFFFF; --ink:#2B2422; --muted:#7D736E; --line:#E7DFD5;
+    --wine:#7A2E3A; --wine-soft:#F3E7E8;
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; background-image:linear-gradient(var(--wine),var(--wine)); background-size:0 1px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .25s; border-bottom:1px solid var(--line); }
+  a:hover { background-size:100% 1px; color:var(--wine); border-bottom-color:transparent; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 28px; }
+
+  /* Hero */
+  .hero { display:grid; grid-template-columns:1.6fr 1fr; gap:48px; padding:72px 0 40px; border-bottom:1px solid var(--line); }
+  .eyebrow { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--wine); font-weight:600; }
+  h1 { font-family:var(--serif); font-weight:300; font-size:clamp(44px,7vw,78px); line-height:1; margin:14px 0 18px; letter-spacing:-.01em; }
+  h1 em { font-style:italic; color:var(--wine); font-weight:300; }
+  .lead { font-family:var(--serif); font-size:20px; line-height:1.5; color:#4a403c; max-width:34ch; margin:0; }
+  .facts { align-self:end; border-left:1px solid var(--line); padding-left:28px; font-size:14px; }
+  .facts dt { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-top:14px; }
+  .facts dt:first-child { margin-top:0; }
+  .facts dd { margin:2px 0 0; }
+  .btns { display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--ink); padding:9px 16px; font-size:13px; font-weight:500; letter-spacing:.04em; background:none; transition:all .2s; }
+  .btn:hover { background:var(--ink); color:var(--paper); }
+  .btn.primary { background:var(--wine); border-color:var(--wine); color:#fff; }
+  .btn.primary:hover { background:#5f222c; color:#fff; }
+
+  /* Numbers */
+  .numbers { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+  .num { padding:28px 0 26px; border-right:1px solid var(--line); padding-left:24px; }
+  .num:first-child { padding-left:0; }
+  .num:last-child { border-right:none; }
+  .num b { display:block; font-family:var(--serif); font-weight:300; font-size:46px; line-height:1; color:var(--wine); }
+  .num span { font-size:13px; color:var(--muted); }
+
+  /* Tabs */
+  nav { display:flex; gap:34px; padding:34px 0 0; border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav button { background:none; border:none; padding:0 0 14px; cursor:pointer; font:500 15px var(--sans); color:var(--muted); border-bottom:2px solid transparent; white-space:nowrap; }
+  nav button small { font-family:var(--serif); color:var(--wine); margin-right:6px; font-size:13px; }
+  nav button.on { color:var(--ink); border-bottom-color:var(--wine); }
+  .panel { display:none; padding:36px 0 64px; animation:fade .35s ease; }
+  .panel.on { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  h2 { font-family:var(--serif); font-weight:400; font-size:28px; margin:0 0 22px; }
+
+  /* Timeline */
+  .tl { position:relative; margin-left:6px; }
+  .tl::before { content:""; position:absolute; left:0; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .ev { position:relative; padding:0 0 26px 30px; display:grid; grid-template-columns:1fr auto; gap:0 24px; }
+  .ev::before { content:""; position:absolute; left:-4px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--wine); }
+  .ev h3 { margin:0; font-size:16px; font-weight:600; }
+  .ev .org { color:var(--muted); font-size:14px; }
+  .ev .when { font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:2px; }
+  .ev ul { grid-column:1/-1; margin:6px 0 0; padding-left:18px; color:#4a403c; font-size:14px; }
+  .ev li::marker { color:var(--wine); }
+  .group { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--wine); font-weight:600; margin:6px 0 16px 30px; }
+
+  /* Cards & grid */
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .card { background:var(--card); border:1px solid var(--line); padding:24px; }
+  .card h3 { font-family:var(--serif); font-weight:500; font-size:19px; margin:0 0 6px; }
+  .card .meta { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1px solid var(--line); background:var(--card); padding:5px 12px; font-size:13px; }
+  .chip.hl { border-color:var(--wine); color:var(--wine); background:var(--wine-soft); }
+  .lang { display:grid; grid-template-columns:80px 1fr 70px; align-items:center; gap:14px; font-size:14px; margin:9px 0; }
+  .lang .bar { height:2px; background:var(--line); }
+  .lang .bar i { display:block; height:100%; background:var(--wine); }
+  .lang small { color:var(--muted); text-align:right; }
+  .project { display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; }
+  .project .mark { width:64px; height:64px; border-radius:50%; background:var(--wine-soft); display:grid; place-items:center; }
+  .project svg { width:30px; height:30px; fill:var(--wine); }
+
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+
+  @media (max-width:780px) {
+    .hero { grid-template-columns:1fr; gap:28px; padding-top:48px; }
+    .facts { border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:20px; }
+    .numbers { grid-template-columns:1fr 1fr; }
+    .num { padding-left:0 !important; border-right:none; }
+    .grid2 { grid-template-columns:1fr; }
+    .ev { grid-template-columns:1fr; }
+  }
+  @media print { nav, .btns { display:none; } .panel { display:block !important; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Viticulture &amp; Enology · Data &amp; Machine Learning</div>
+      <h1>Jonathan <em>Döbler</em></h1>
+      <p class="lead">Trained winemaker and UC Davis M.Sc. student, bringing data and machine learning into the vineyard and the cellar.</p>
+      <div class="btns">
+        <a class="btn primary" href="Jonathan_Doebler_CV.pdf">Download CV (PDF)</a>
+        <a class="btn" href="mailto:jonagold02@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/jonathan-d%C3%B6bler/">LinkedIn</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <dt>Currently</dt><dd>M.Sc. Viticulture &amp; Enology, <a href="https://wine.ucdavis.edu">UC Davis</a></dd>
+      <dt>Lab</dt><dd><a href="https://wine.ucdavis.edu/node/5561">Ha Nguyen Lab</a>, since 02/2026</dd>
+      <dt>Graduating</dt><dd>June 2027</dd>
+      <dt>Based in</dt><dd>Davis, California</dd>
+      <dt>Languages</dt><dd>German · English · French · Italian</dd>
+    </dl>
+  </header>
+
+  <section class="numbers">
+    <div class="num"><b>8</b><span>years in wine, since 2018</span></div>
+    <div class="num"><b>10</b><span>wineries worked at</span></div>
+    <div class="num"><b>5</b><span>countries: DE, FR, IT, ZA, US</span></div>
+    <div class="num"><b>3</b><span>scholarships, incl. ASEV</span></div>
+  </section>
+
+  <nav>
+    <button class="on" data-t="p1"><small>01</small>Profile</button>
+    <button data-t="p2"><small>02</small>Experience</button>
+    <button data-t="p3"><small>03</small>Education</button>
+    <button data-t="p4"><small>04</small>Awards &amp; Engagement</button>
+    <button data-t="p5"><small>05</small>Skills</button>
+  </nav>
+
+  <!-- 01 Profile -->
+  <section class="panel on" id="p1">
+    <div class="grid2">
+      <div>
+        <h2>Wine meets data</h2>
+        <p>Viticulture and Enology M.Sc. student at UC Davis who connects hands-on winemaking with data science. Trained winemaker with harvests in Germany, France, Italy and South Africa, and a B.Sc. in International Wine Business.</p>
+        <p>At UC Davis, I process large datasets in R and Python and help build a database for training machine learning models. I want to apply ML to real problems in vineyards and wineries.</p>
+      </div>
+      <div style="display:grid; gap:20px;">
+        <div class="card">
+          <div class="meta">Research · since 02/2026</div>
+          <h3><a href="https://wine.ucdavis.edu/node/5561">Ha Nguyen Lab</a>, UC Davis</h3>
+          <ul style="margin:8px 0 0; padding-left:18px; font-size:14px;">
+            <li>Data processing in R and Python on the large "Judgement of Davis" dataset</li>
+            <li>Database project: structuring the lab's high-quality data for future ML model training</li>
+          </ul>
+        </div>
+        <div class="card project">
+          <div class="mark"><svg viewBox="0 0 24 24"><path d="M6 3l0 6c0 2.97 2.16 5.43 5 5.91V19H8v2h8v-2h-3v-4.09c2.84-.48 5-2.94 5-5.91V3H6zm10 5H8V5h8v3z"/></svg></div>
+          <div>
+            <div class="meta">Project · 10/2026</div>
+            <h3><a href="https://jonagold02.github.io/ampelography-quiz/">Ampelography Quiz App</a></h3>
+            <div style="font-size:14px;">Interactive web app for grapevine cultivar identification at the UC Davis RMI Vineyard.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Experience -->
+  <section class="panel" id="p2">
+    <h2>Experience</h2>
+    <div class="tl">
+      <div class="group">Wine business</div>
+      <div class="ev"><div><h3>Intern, Management Consulting</h3><div class="org"><a href="https://www.die-weinberater.wine">Die Weinberater GmbH</a> · Windesheim, Germany</div></div><div class="when">08/2025</div>
+        <ul><li>Consulting for companies in the wine industry</li></ul></div>
+      <div class="ev"><div><h3>Professional Practice Semester</h3><div class="org"><a href="https://www.greatwinecapitals.com">Great Wine Capitals</a> · Bordeaux, France</div></div><div class="when">08/2024 – 10/2024</div>
+        <ul><li>Promotion of wine tourism worldwide</li></ul></div>
+      <div class="group">Winemaking &amp; vineyard</div>
+      <div class="ev"><div><h3>Intern, Wine Production</h3><div class="org"><a href="https://www.steenbergfarm.com">Steenberg Estate</a> · Constantia, South Africa</div></div><div class="when">02/2024 – 03/2024</div></div>
+      <div class="ev"><div><h3>Intern, Wine Production</h3><div class="org"><a href="https://www.avignonesi.it">Avignonesi</a> · Montepulciano, Italy</div></div><div class="when">08/2023 – 10/2023</div></div>
+      <div class="ev"><div><h3>Intern, Gentle Pruning Method</h3><div class="org"><a href="https://www.buerklin-wolf.de">Weingut Dr. Bürklin-Wolf</a> · Palatinate, Germany</div></div><div class="when">02/2023 – 03/2023</div></div>
+      <div class="ev"><div><h3>Assistant Winemaker, Pinot Noir</h3><div class="org"><a href="https://www.domaine-trapet.fr">Domaine Trapet Père et Fils</a> · Gevrey-Chambertin, Burgundy</div></div><div class="when">08/2022 – 10/2022</div></div>
+      <div class="ev"><div><h3>Vineyard Management, Chardonnay</h3><div class="org"><a href="https://www.merlin-vins.com">Domaine Olivier Merlin</a> · Mâconnais, Burgundy</div></div><div class="when">04/2022 – 08/2022</div></div>
+      <div class="ev"><div><h3>Blending, Barrel &amp; Red Wine Aging</h3><div class="org"><a href="https://www.neipperg.com">Vignobles Comtes von Neipperg</a> · Saint-Émilion, Bordeaux</div></div><div class="when">01/2022 – 04/2022</div></div>
+      <div class="ev"><div><h3>Grape Processing, Red Wine, Pruning</h3><div class="org"><a href="http://vignoblespaeffgen.org">Vignobles Paeffgen</a> · Médoc, Bordeaux</div></div><div class="when">09/2021 – 12/2021</div></div>
+    </div>
+  </section>
+
+  <!-- 03 Education -->
+  <section class="panel" id="p3">
+    <h2>Education</h2>
+    <div class="tl">
+      <div class="ev"><div><h3>M.Sc. Viticulture and Enology</h3><div class="org"><a href="https://wine.ucdavis.edu">UC Davis</a> · California, USA</div></div><div class="when">09/2025 – 06/2027</div>
+        <ul><li><a href="https://wine.ucdavis.edu/node/5561">Ha Nguyen Lab</a> (since 02/2026): data processing, database for ML training</li><li>Coursework: ECS 271 Machine Learning and Discovery</li></ul></div>
+      <div class="ev"><div><h3>B.Sc. International Wine Business</h3><div class="org"><a href="https://www.hs-geisenheim.de/en/">Geisenheim University</a> · Germany</div></div><div class="when">10/2022 – 07/2025</div>
+        <ul><li>GPA 3.7 / 4.0 (German grade 1.3)</li><li>Thesis: Business plan for an innovative wine bar in a wine tourism experience center</li></ul></div>
+      <div class="ev"><div><h3>Apprenticeship as a Winemaker</h3><div class="org"><a href="https://www.chs-hn.de">Christiane Herzog School</a> · Germany</div></div><div class="when">09/2018 – 07/2021</div>
+        <ul><li>GPA 3.6 / 4.0 (German grade 1.4)</li><li>Training at <a href="https://www.panoramaweingut.de">Panoramaweingut Baumgärtner</a>, <a href="https://www.weingut-aldinger.de">Weingut Aldinger</a> (VDP) and <a href="https://lvwo.landwirtschaft-bw.de">LVWO Weinsberg</a> (VDP)</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 04 Awards -->
+  <section class="panel" id="p4">
+    <div class="grid2">
+      <div>
+        <h2>Scholarships</h2>
+        <div class="card" style="margin-bottom:16px"><div class="meta">2026/27</div><h3><a href="https://www.asev.org/award/2026-2027-scholarship-recipients/">ASEV Traditional Scholarship</a></h3><div style="font-size:14px">American Society for Enology and Viticulture</div></div>
+        <div class="card" style="margin-bottom:16px"><div class="meta">2025/26 · 2026/27</div><h3>Flossfeder Scholarship</h3><div style="font-size:14px">Funding for graduate study at UC Davis</div></div>
+        <div class="card"><div class="meta">2022 – 2025 · three years</div><h3><a href="https://www.deutschlandstipendium.de/deutschlandstipendium/de/services/english/the-deutschlandstipendium-best-of-both-worlds-for-students">Germany Scholarship</a></h3><div style="font-size:14px">Sponsors: <a href="https://www.die-weinberater.wine">Die Weinberater</a>, Rotkäppchen-Mumm, Intervinum</div></div>
+      </div>
+      <div>
+        <h2>Engagement</h2>
+        <div class="tl">
+          <div class="ev"><div><h3>Professorship of Enology Search Committee</h3><div class="org">Geisenheim University</div></div><div class="when">04/2025 –</div></div>
+          <div class="ev"><div><h3><a href="https://www.hs-geisenheim.de/en/hochschule/mitteilungen-veranstaltungen-termine/nachrichten/archiv/details-view/geisenheimer-zukunftssymposium-2025-zur-weinwirtschaft-von-morgen">Organizer, 3rd Geisenheim Future Symposium</a></h3><div class="org">Speakers incl. Jancis Robinson, Ernie Loosen, Fritz Keller</div></div><div class="when">2024 – 2025</div></div>
+          <div class="ev"><div><h3>Co-organizer, 2nd Future Symposium</h3><div class="org">Geisenheim University</div></div><div class="when">2023 – 2024</div></div>
+          <div class="ev"><div><h3>Enology Tutor · Physics Tutor</h3><div class="org">Geisenheim University</div></div><div class="when">2024 – 2025</div></div>
+          <div class="ev"><div><h3>Wine Excursions to France</h3><div class="org">Alsace, Burgundy, Beaujolais, Loire, Champagne</div></div><div class="when">2024</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Skills -->
+  <section class="panel" id="p5">
+    <div class="grid2">
+      <div>
+        <h2>Skills</h2>
+        <div class="meta" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Data &amp; ML</div>
+        <div class="chips"><span class="chip hl">Python</span><span class="chip hl">R</span><span class="chip hl">Machine Learning</span><span class="chip hl">Statistics</span><span class="chip">Databases</span><span class="chip">Data Processing</span></div>
+        <div class="meta" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px">Wine</div>
+        <div class="chips"><span class="chip">Winemaking</span><span class="chip">Vineyard Management</span><span class="chip">Pruning</span><span class="chip">Blending</span><span class="chip">Barrel Aging</span><span class="chip">Wine Business</span><span class="chip">Consulting</span></div>
+        <div class="meta" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px">Working style</div>
+        <div class="chips"><span class="chip">Teamwork</span><span class="chip">Problem-Solving</span><span class="chip">Communication</span><span class="chip">Reliability</span></div>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <div class="lang">German<div class="bar"><i style="width:100%"></i></div><small>native</small></div>
+        <div class="lang">English<div class="bar"><i style="width:80%"></i></div><small>fluent</small></div>
+        <div class="lang">French<div class="bar"><i style="width:78%"></i></div><small>fluent</small></div>
+        <div class="lang">Italian<div class="bar"><i style="width:50%"></i></div><small>good</small></div>
+        <div class="lang">Spanish<div class="bar"><i style="width:8%"></i></div><small>basic</small></div>
+        <h2 style="margin-top:34px">Reference</h2>
+        <div class="card"><h3>Ha Nguyen, Ph.D.</h3><div style="font-size:14px">Assistant Professor of Sensory Science<br>Viticulture &amp; Enology, UC Davis<br><a href="mailto:hanguyen@ucdavis.edu">Contact by email</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Jonathan Döbler</span>
+    <span><a href="mailto:jonagold02@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/jonathan-d%C3%B6bler/">LinkedIn</a> · <a href="Jonathan_Doebler_CV.pdf">PDF</a></span>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('nav button, .panel').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+  });
+</script>
+</body>
+</html>
