@@ -85,6 +85,38 @@
 
   footer { border-top:1px solid var(--line); padding:26px 0 40px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
 
+  /* ---------- Interaction ---------- */
+  .card { position:relative; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .card::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:radial-gradient(260px circle at var(--x,50%) var(--y,50%), rgba(122,46,58,.08), transparent 70%); }
+  .card:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(43,36,34,.08); border-color:#d9c3c6; }
+  .card:hover::after { opacity:1; }
+  .num { transition:background .25s; cursor:default; }
+  .num:hover { background:linear-gradient(180deg, transparent, var(--wine-soft)); }
+  .num b { transition:transform .25s; transform-origin:left bottom; }
+  .num:hover b { transform:scale(1.06); }
+  .chip { transition:all .2s; cursor:default; }
+  .chip:hover { background:var(--wine-soft); border-color:var(--wine); color:var(--wine); transform:translateY(-2px); }
+  .facts dd { transition:color .2s, transform .2s; }
+  .facts div:hover dd, .facts dd:hover { color:var(--wine); transform:translateX(3px); }
+  /* Timeline */
+  .tl::before { transform-origin:top; transform:scaleY(0); transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+  .panel.on .tl::before { transform:scaleY(1); }
+  .ev { margin-left:-12px; padding-left:42px; padding-top:10px; padding-bottom:16px; border-radius:6px; transition:background .25s, transform .25s; }
+  .ev::before { left:18px; top:17px; transition:all .25s; }
+  .ev:hover { background:rgba(122,46,58,.045); transform:translateX(4px); }
+  .ev:hover::before { background:var(--wine); transform:scale(1.35); box-shadow:0 0 0 5px rgba(122,46,58,.12); }
+  .ev:hover h3 { color:var(--wine); }
+  .ev h3 { transition:color .2s; }
+  .tl::before { left:12px; }
+  .reveal { opacity:0; transform:translateY(10px); }
+  .reveal.in { opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease, background .25s; }
+  .lang .bar i { transition:width 1s cubic-bezier(.2,.7,.2,1); }
+  nav { position:relative; overflow-y:hidden; }
+  nav .ink { position:absolute; bottom:0; height:2px; background:var(--wine); transition:left .3s ease, width .3s ease; }
+  nav button.on { border-bottom-color:transparent; }
+  nav button:hover { color:var(--ink); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } .reveal { opacity:1; transform:none; } }
   @media (max-width:780px) {
     .hero { grid-template-columns:1fr; gap:28px; padding-top:48px; }
     .facts { border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:20px; }
@@ -250,11 +282,45 @@
 </div>
 
 <script>
-  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-    document.querySelectorAll('nav button, .panel').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-    document.getElementById(b.dataset.t).classList.add('on');
+  const buttons = document.querySelectorAll('nav button');
+  const nav = document.querySelector('nav');
+  const ink = document.createElement('span'); ink.className = 'ink'; nav.appendChild(ink);
+  const moveInk = b => { ink.style.left = b.offsetLeft + 'px'; ink.style.width = b.offsetWidth + 'px'; };
+
+  // Reveal timeline entries one after another, animate language bars
+  function animatePanel(p) {
+    p.querySelectorAll('.ev, .card').forEach((el, i) => {
+      el.classList.add('reveal'); el.classList.remove('in');
+      setTimeout(() => el.classList.add('in'), 60 + i * 70);
+    });
+    p.querySelectorAll('.lang .bar i').forEach(i => {
+      const w = i.dataset.w || i.style.width; i.dataset.w = w; i.style.width = '0';
+      requestAnimationFrame(() => setTimeout(() => i.style.width = w, 50));
+    });
+  }
+  function show(b) {
+    buttons.forEach(x => x.classList.remove('on')); document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); const p = document.getElementById(b.dataset.t); p.classList.add('on');
+    moveInk(b); animatePanel(p);
+  }
+  buttons.forEach(b => b.onclick = () => show(b));
+  window.addEventListener('resize', () => moveInk(document.querySelector('nav button.on')));
+
+  // Spotlight follows the cursor on cards
+  document.addEventListener('mousemove', e => {
+    const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
   });
+
+  // Count up the big numbers
+  document.querySelectorAll('.num b').forEach(el => {
+    const end = +el.textContent; let n = 0; el.textContent = '0';
+    const step = () => { n++; el.textContent = n; if (n < end) setTimeout(step, 900 / end); };
+    setTimeout(step, 300);
+  });
+
+  show(document.querySelector('nav button.on'));
 </script>
 </body>
 </html>
